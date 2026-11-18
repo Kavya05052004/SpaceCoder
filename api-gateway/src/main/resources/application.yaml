@@ -1,0 +1,72 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:3000"
+              - "http://127.0.0.1:3000"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+              - PATCH
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
+            maxAge: 3600
+      routes:
+        # Auth Service Route
+        - id: auth-service-route
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**, /api/v1/users/**
+
+        # Coding Service Route
+        - id: coding-service-route
+          uri: lb://coding-service
+          predicates:
+            - Path=/api/v1/problems/**, /api/v1/execute/**, /api/v1/submissions/**
+
+        # AI Service Route
+        - id: ai-service-route
+          uri: lb://ai-service
+          predicates:
+            - Path=/api/v1/ai/**
+
+        # Hackathon Service Route
+        - id: hackathon-service-route
+          uri: lb://hackathon-service
+          predicates:
+            - Path=/api/v1/hackathons/**, /api/v1/teams/**
+
+        # Leaderboard Service Route
+        - id: leaderboard-service-route
+          uri: lb://leaderboard-service
+          predicates:
+            - Path=/api/v1/leaderboards/**
+
+        # Certificate Service Route
+        - id: certificate-service-route
+          uri: lb://certificate-service
+          predicates:
+            - Path=/api/v1/certificates/**
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
