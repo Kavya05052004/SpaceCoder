@@ -70,6 +70,8 @@ Space Coder is built using the **Microservices Architecture Pattern**, **API Gat
 - **MySQL 8.0+** running on `localhost:3306` (or Docker)
 - **Node.js 18+ & npm** (for frontend)
 
+> **Environment Setup:** Copy `.env.example` to `.env`, then set `JWT_SECRET` (generate with: `openssl rand -hex 32`) and your database password.
+
 ---
 
 ### Step 1: Initialize MySQL Databases
