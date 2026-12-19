@@ -6,79 +6,72 @@ spring:
     name: api-gateway
   cloud:
     gateway:
-      discovery:
-        locator:
-          enabled: true
-          lower-case-service-id: true
-      globalcors:
-        cors-configurations:
-          '[/**]':
-            allowedOrigins:
-              - "http://localhost:3000"
-              - "http://127.0.0.1:3000"
-            allowedMethods:
-              - GET
-              - POST
-              - PUT
-              - DELETE
-              - OPTIONS
-              - PATCH
-            allowedHeaders:
-              - "*"
-            allowCredentials: true
-            maxAge: 3600
-      routes:
-        # Auth Service Routes
-        - id: auth-service-route
-          uri: lb://auth-service
-          predicates:
-            - Path=/api/v1/auth/**
-        - id: user-service-route
-          uri: lb://auth-service
-          predicates:
-            - Path=/api/v1/users/**
-
-        # Coding Service Routes
-        - id: coding-problems-route
-          uri: lb://coding-service
-          predicates:
-            - Path=/api/v1/problems/**
-        - id: coding-execute-route
-          uri: lb://coding-service
-          predicates:
-            - Path=/api/v1/execute/**
-        - id: coding-submissions-route
-          uri: lb://coding-service
-          predicates:
-            - Path=/api/v1/submissions/**
-
-        # AI Service Route
-        - id: ai-service-route
-          uri: lb://ai-service
-          predicates:
-            - Path=/api/v1/ai/**
-
-        # Hackathon Service Routes
-        - id: hackathon-service-route
-          uri: lb://hackathon-service
-          predicates:
-            - Path=/api/v1/hackathons/**
-        - id: team-service-route
-          uri: lb://hackathon-service
-          predicates:
-            - Path=/api/v1/teams/**
-
-        # Leaderboard Service Route
-        - id: leaderboard-service-route
-          uri: lb://leaderboard-service
-          predicates:
-            - Path=/api/v1/leaderboards/**
-
-        # Certificate Service Route
-        - id: certificate-service-route
-          uri: lb://certificate-service
-          predicates:
-            - Path=/api/v1/certificates/**
+      server:
+        webflux:
+          default-filters:
+            - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_FIRST
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - "http://localhost:3000"
+                  - "http://127.0.0.1:3000"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                  - PATCH
+                allowedHeaders:
+                  - "*"
+                allowCredentials: true
+                maxAge: 3600
+          routes:
+            - id: auth-service-route
+              uri: lb://auth-service
+              predicates:
+                - Path=/api/v1/auth/**
+            - id: user-service-route
+              uri: lb://auth-service
+              predicates:
+                - Path=/api/v1/users/**
+            - id: coding-problems-route
+              uri: lb://coding-service
+              predicates:
+                - Path=/api/v1/problems/**
+            - id: coding-execute-route
+              uri: lb://coding-service
+              predicates:
+                - Path=/api/v1/execute/**
+            - id: coding-submissions-route
+              uri: lb://coding-service
+              predicates:
+                - Path=/api/v1/submissions/**
+            - id: ai-service-route
+              uri: lb://ai-service
+              predicates:
+                - Path=/api/v1/ai/**
+            - id: hackathon-service-route
+              uri: lb://hackathon-service
+              predicates:
+                - Path=/api/v1/hackathons/**
+            - id: team-service-route
+              uri: lb://hackathon-service
+              predicates:
+                - Path=/api/v1/teams/**
+            - id: leaderboard-service-route
+              uri: lb://leaderboard-service
+              predicates:
+                - Path=/api/v1/leaderboards/**
+            - id: certificate-service-route
+              uri: lb://certificate-service
+              predicates:
+                - Path=/api/v1/certificates/**
 
 eureka:
   instance:

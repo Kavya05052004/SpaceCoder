@@ -11,7 +11,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
       - mysql-data:/var/lib/mysql
